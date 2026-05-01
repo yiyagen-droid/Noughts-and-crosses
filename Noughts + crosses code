@@ -1,0 +1,254 @@
+import turtle, random
+
+t = turtle.Turtle()
+t.speed(0)
+s = turtle.Screen()
+
+box_numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9]
+noughts = []
+crosses = []
+winning_combinations = [[1, 2, 3], [4, 5, 6], [7, 8, 9], [1, 4, 7], [2, 5, 8], [3, 6, 9], [1, 5, 9], [3, 5, 7]]
+
+def nought():
+  t.setheading(180)
+  t.circle(30)
+  
+def cross():
+  t.setheading(0)
+  t.right(135)
+  t.forward(80)
+  t.up()
+  t.right(135)
+  t.forward(58)
+  t.right(135)
+  t.down()
+  t.forward(80)
+
+def computer_move():
+  t.up()
+  if a == 1:
+    t.goto(-100, 130)
+    t.down()
+    nought()
+    box_numbers.remove(1)
+    noughts.append(1)
+  elif a == 2:
+    t.goto(0, 130)
+    t.down()
+    nought()
+    box_numbers.remove(2)
+    noughts.append(2)
+  elif a == 3:
+    t.goto(100, 130)
+    t.down()
+    nought()
+    box_numbers.remove(3)
+    noughts.append(3)
+  elif a == 4:
+    t.goto(-100, 30)
+    t.down()
+    nought()
+    box_numbers.remove(4)
+    noughts.append(4)
+  elif a == 5:
+    t.goto(0, 30)
+    t.down()
+    nought()
+    box_numbers.remove(5)
+    noughts.append(5)
+  elif a == 6:
+    t.goto(100, 30)
+    t.down()
+    nought()
+    box_numbers.remove(6)
+    noughts.append(6)
+  elif a == 7:
+    t.goto(-100, -70)
+    t.down()
+    nought()
+    box_numbers.remove(7)
+    noughts.append(7)
+  elif a == 8:
+    t.goto(0, -70)
+    t.down()
+    nought()
+    box_numbers.remove(8)
+    noughts.append(8)
+  elif a == 9:
+    t.goto(100, -70)
+    t.down()
+    nought()
+    box_numbers.remove(9)
+    noughts.append(9)
+    
+def click(x, y):
+  global a
+  if run == True:
+    if x > -50 and x < 50:
+      t.up()
+      if y > 50:
+        if 2 in box_numbers:
+          t.goto(26, 126)
+          t.down()
+          cross()
+          box_numbers.remove(2)
+          crosses.append(2)
+          if run == True:
+            try:
+              a = random.choice(box_numbers)
+              computer_move()
+            except IndexError:
+              exit()
+      elif y < -50:
+        if 8 in box_numbers:
+          t.goto(26, -74)
+          t.down()
+          cross()
+          box_numbers.remove(8)
+          crosses.append(8)
+          if run == True:
+            try:
+              a = random.choice(box_numbers)
+              computer_move()
+            except IndexError:
+              exit()
+      else:
+        if 5 in box_numbers:
+          t.goto(26, 26)
+          t.down()
+          cross()
+          box_numbers.remove(5) 
+          crosses.append(5)
+          if run == True:
+            try:
+              a = random.choice(box_numbers)
+              computer_move()
+            except IndexError:
+              exit()
+          
+    if x < -50:
+      t.up()
+      if y > 50:
+        if 1 in box_numbers:
+          t.goto(-74, 126)
+          t.down()
+          cross()
+          box_numbers.remove(1)
+          crosses.append(1)
+          if run == True:
+            try:
+              a = random.choice(box_numbers)
+              computer_move()
+            except IndexError:
+              exit()
+      elif y < -50:
+        if 7 in box_numbers:
+          t.goto(-74, -74)
+          t.down()
+          cross()
+          box_numbers.remove(7)
+          crosses.append(7)
+          if run == True:
+            try:
+              a = random.choice(box_numbers)
+              computer_move()
+            except IndexError:
+              exit()
+      else:
+        if 4 in box_numbers:
+          t.goto(-74, 26)
+          t.down()
+          cross()
+          box_numbers.remove(4)
+          crosses.append(4)
+          if run == True:
+            try:
+              a = random.choice(box_numbers)
+              computer_move()
+            except IndexError:
+              exit()
+          
+    if x > 50:
+      t.up()
+      if y > 50:
+        if 3 in box_numbers:
+          t.goto(126, 126)
+          t.down()
+          cross()
+          box_numbers.remove(3)
+          crosses.append(3)
+          if run == True:
+            try:
+              a = random.choice(box_numbers)
+              computer_move()
+            except IndexError:
+              exit()
+      elif y < -50:
+        if 9 in box_numbers:
+          t.goto(126, -74)
+          t.down()
+          cross()
+          box_numbers.remove(9)
+          crosses.append(9)
+          if run == True:
+            try:
+              a = random.choice(box_numbers)
+              computer_move()
+            except IndexError:
+              exit()
+      else:
+        if 6 in box_numbers:
+          t.goto(126, 26)
+          t.down()
+          cross()
+          box_numbers.remove(6)
+          crosses.append(6)
+          if run == True:
+            try:
+              a = random.choice(box_numbers)
+              computer_move()
+            except IndexError:
+              exit()
+    
+def double_lines():
+  t.down()
+  t.forward(300)
+  t.up()
+  t.left(90)
+  t.forward(100)
+  t.left(90)
+  t.down()
+  t.forward(300)
+
+def winner():
+  global run
+  for combinations in winning_combinations:
+    if combinations[0] in noughts and combinations[1] in noughts and combinations[2] in noughts:
+      print("The computer wins.")
+      exit()
+      run = False
+      break
+    elif combinations[0] in crosses and combinations[1] in crosses and combinations[2] in crosses:
+      print("You win!")
+      run = False
+      break
+  if run == True and len(box_numbers) == 0:
+    print("It is a tie.")
+    run = False
+      
+t.up()
+t.goto(-50, 150)
+t.right(90)
+double_lines()
+t.up()
+t.goto(150, 50)
+t.left(90)
+double_lines()
+
+s.listen()
+
+run = True
+
+while run == True:
+  s.onclick(click)
+  winner()
